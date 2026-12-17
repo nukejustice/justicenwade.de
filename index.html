@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Justice Nwade — corrosion scientist, nuclear engineer, chemical engineer. Based in Norden, Germany." />
+    <link rel="icon" href="data:," />
+    <title>Justice Nwade</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --ink: #1c1e20;
+        --muted: #6b7075;
+        --faint: #9aa0a4;
+        --line: #e3e5e6;
+        --link: #1a4fa0;
+        --oxide: #b4552d;
+        --band: #f4f4f3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16181a;
+          --ink: #e8e9ea;
+          --muted: #a7adb2;
+          --faint: #7d848a;
+          --line: #2c3033;
+          --link: #8db4ec;
+          --oxide: #d97e52;
+          --band: #1c1f21;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.62;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .col {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+      a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { text-decoration-thickness: 2px; }
+      a:focus-visible { outline: 2px solid var(--oxide); outline-offset: 3px; border-radius: 2px; }
+
+      /* ---------- header ---------- */
+      header { padding: 64px 0 8px; }
+      .head-row { display: flex; align-items: center; gap: 22px; }
+      .mark { flex: 0 0 auto; width: 74px; height: 74px; }
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 38px);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+      }
+      .subtitle {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-style: italic;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .head-links { margin: 14px 0 0; font-size: 14.5px; }
+      .head-links a { display: inline-block; padding: 6px 0; }
+
+      /* ---------- timeline ---------- */
+      .timeline {
+        margin-top: 44px;
+        padding-top: 40px;
+        border-top: 1px solid var(--line);
+      }
+      .entry {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        column-gap: 26px;
+        position: relative;
+        padding-bottom: 34px;
+      }
+      .entry:last-child { padding-bottom: 6px; }
+      /* vertical hairline through the dots */
+      .entry::before {
+        content: "";
+        position: absolute;
+        left: 111px; /* 92 + 26 - 7 */
+        top: 14px;
+        bottom: -2px;
+        width: 1px;
+        background: var(--line);
+      }
+      .entry:last-child::before { display: none; }
+      .years {
+        text-align: right;
+        color: var(--faint);
+        font-size: 13.5px;
+        line-height: 1.5;
+        padding-top: 5px;
+        white-space: nowrap;
+        transition: color .35s ease;
+      }
+      .entry p { margin: 0; position: relative; padding-left: 22px; }
+      .entry p::before {
+        content: "";
+        position: absolute;
+        left: -11px;
+        top: 10px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 1.5px solid var(--faint);
+        transition: background .35s ease, border-color .35s ease;
+      }
+      .entry.active .years { color: var(--ink); }
+      .entry.active p::before { background: var(--oxide); border-color: var(--oxide); }
+      .entry strong { font-weight: 600; }
+
+      /* ---------- sections ---------- */
+      section { padding: 46px 0 6px; }
+      section.band {
+        background: var(--band);
+        margin-top: 52px;
+        padding: 46px 0 40px;
+      }
+      h2 {
+        margin: 0 0 18px;
+        font-size: 30px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+      section p { margin: 0 0 14px; }
+      ul.plain { margin: 0; padding: 0; list-style: none; }
+      ul.plain li { margin-bottom: 16px; padding-left: 20px; position: relative; }
+      ul.plain li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 12px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--faint);
+      }
+      ul.plain li:last-child { margin-bottom: 0; }
+      .lead { font-weight: 600; }
+      .dim { color: var(--muted); }
+
+      footer {
+        margin-top: 56px;
+        padding: 26px 0 64px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      footer a { display: inline-block; padding: 6px 0; }
+
+      @media (max-width: 560px) {
+        header { padding-top: 44px; }
+        .mark { width: 56px; height: 56px; }
+        .head-row { gap: 16px; }
+        .entry { grid-template-columns: 1fr; row-gap: 2px; padding-bottom: 28px; }
+        .entry::before { left: 3px; top: 34px; }
+        .years { text-align: left; padding: 0 0 0 22px; }
+        .entry p { padding-left: 22px; }
+        .entry p::before { left: 0; top: 10px; }
+        h2 { font-size: 26px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .years, .entry p::before { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="col">
+      <header>
+        <div class="head-row">
+          <!-- abstract motif: a steel surface, oxidising at the edges -->
+          <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Abstract steel and oxide motif">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="var(--faint)" stroke-width="1" stroke-dasharray="3 5"/>
+            <circle cx="50" cy="50" r="20" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="4.5" fill="var(--oxide)"/>
+            <circle cx="78" cy="30" r="3" fill="var(--oxide)" opacity="0.75"/>
+            <circle cx="24" cy="72" r="2.4" fill="var(--oxide)" opacity="0.55"/>
+            <circle cx="70" cy="80" r="2" fill="var(--oxide)" opacity="0.4"/>
+            <circle cx="30" cy="24" r="1.8" fill="var(--oxide)" opacity="0.35"/>
+          </svg>
+          <div>
+            <h1>Justice Nwade</h1>
+            <p class="subtitle">corrosion scientist · nuclear engineer · chemical engineer</p>
+            <p class="head-links"><a href="https://www.linkedin.com/in/justicenwade" target="_blank" rel="noopener">linkedin</a></p>
+          </div>
+        </div>
+      </header>
+
+      <div class="timeline" aria-label="Career timeline">
+        <div class="entry">
+          <div class="years">2025</div>
+          <p>I completed my <strong>Dr. rer. nat. in Chemistry</strong> at Karlsruhe Institute of Technology (KIT). My dissertation studied the effect of ionising radiation on the corrosion inhibition of reactor pressure vessel ferritic steels.</p>
+        </div>
+        <div class="entry">
+          <div class="years">2022 – 2025</div>
+          <p>I was scientific staff / project engineer at KIT's Institute for Nuclear Waste Disposal (KIT-INE) in Karlsruhe, working on nuclear decommissioning and radioactive waste disposal. On the NaMaSK project I worked on the treatment of secondary radioactive waste with Orano/ANT, reporting to GRS and Orano. Radiation protection category A.</p>
+        </div>
+        <div class="entry">
+          <div class="years">2019 – 2021</div>
+          <p>I completed the European Master in Nuclear Energy (EMINE) at UPC Barcelona and Grenoble INP. During a research internship at SiMaP/CNRS/ESRF in Grenoble on operando X-ray tomography, I improved lab XCT analysis by 30% with an AI-assisted algorithm.</p>
+        </div>
+        <div class="entry">
+          <div class="years">2014 – 2019</div>
+          <p>I was lead operations engineer at Sahara Power Group in Lagos — West Africa's largest thermal power plant, about 1,320&nbsp;MW. We kept availability above 95%, and process improvements raised capacity by 5%. I also worked on major turbine overhauls with OEM teams.</p>
+        </div>
+        <div class="entry">
+          <div class="years">2011 – 2012</div>
+          <p>I was a process engineering intern at Chevron, on the Inda production platform in Nigeria.</p>
+        </div>
+        <div class="entry">
+          <div class="years">education</div>
+          <p>M.Eng. in chemical engineering, University of Port Harcourt (2019). B.Eng. in chemical engineering, Federal University of Technology Owerri (2012).</p>
+        </div>
+      </div>
+
+      <section aria-labelledby="bio">
+        <h2 id="bio">bio</h2>
+        <p>Justice Nwade is a corrosion scientist and nuclear engineer based in Germany. His work sits where chemistry meets large energy systems: corrosion inhibition under irradiation, radioactive waste and decommissioning, and five years operating a 1,320&nbsp;MW thermal power plant. He speaks English natively, German at B1 and French at A2.</p>
+      </section>
+    </div>
+
+    <section class="band" aria-labelledby="projects">
+      <div class="col">
+        <h2 id="projects">projects</h2>
+        <ul class="plain">
+          <li><span class="lead">German nuclear law, interactive.</span> A web app on German nuclear law — AtG, StrlSchG/StrlSchV, KTA — published via GitHub Pages.</li>
+          <li><span class="lead">Small tools.</span> I vibe-code small software tools for problems that don't need a big system.</li>
+          <li><span class="lead">Simulation.</span> Probabilistic safety analysis and simulation with OpenMC, COMSOL and Python.</li>
+          <li><span class="lead">Passive residual heat removal.</span> For my master's thesis I designed a passive residual heat removal system for a four-loop Westinghouse reactor.</li>
+          <li><span class="lead">SNE Talent Contest 2020.</span> 2nd place, for work on SMR deployment in Spain.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="col">
+      <section aria-labelledby="talks">
+        <h2 id="talks">talks &amp; publications</h2>
+        <ul class="plain">
+          <li><span class="lead">EFC Nuclear Corrosion School, Strasbourg 2024.</span> On inhibitor performance and radiolysis behaviour.</li>
+          <li><span class="lead">NaMaSK project meetings.</span> Presenting project work to GRS and Orano.</li>
+          <li><span class="lead">Dissertation.</span> In preparation for publication. <span class="dim">Co-author of confidential industry reports for GRS and Orano.</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="misc">
+        <h2 id="misc">misc</h2>
+        <p>Outside the lab and the plant: public speaking, volunteering, and building software tools.</p>
+        <p class="dim">Registered engineer (COREN) · Nigerian Society of Engineers · German Nuclear Society (KTG), young generation</p>
+      </section>
+
+      <footer>
+        Based in Norden, Germany. · <a href="https://www.linkedin.com/in/justicenwade" target="_blank" rel="noopener">linkedin.com/in/justicenwade</a>
+      </footer>
+    </div>
+
+    <script>
+      // Quiet touch: the timeline entry nearest the middle of the viewport
+      // gets its dot filled in oxide rust. No motion, just a colour change.
+      (function () {
+        var entries = document.querySelectorAll('.entry');
+        if (!('IntersectionObserver' in window) || !entries.length) return;
+        var visible = new Set();
+        function refresh() {
+          var mid = window.innerHeight / 2, best = null, bestDist = Infinity;
+          visible.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            var d = Math.abs((r.top + r.bottom) / 2 - mid);
+            if (d < bestDist) { bestDist = d; best = el; }
+          });
+          entries.forEach(function (el) { el.classList.toggle('active', el === best); });
+        }
+        var io = new IntersectionObserver(function (records) {
+          records.forEach(function (rec) {
+            if (rec.isIntersecting) visible.add(rec.target);
+            else visible.delete(rec.target);
+          });
+          refresh();
+        }, { rootMargin: '-10% 0px -10% 0px' });
+        entries.forEach(function (el) { io.observe(el); });
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () { ticking = false; refresh(); });
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
